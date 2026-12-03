@@ -84,3 +84,32 @@ The Overview's **Available to you** amount is bank balances plus cash wallets. F
 - `src/styles.css` — responsive UI, account views, dark theme, modals and mobile navigation.
 - `public/wealth-ledger-preview.html` — standalone HTML demo, also available from the deployed site at `wealth-ledger-preview.html`.
 - `.github/workflows/deploy.yml` — GitHub Actions build and GitHub Pages deployment.
+
+
+## Android APK
+
+The repository includes a Capacitor Android wrapper configuration and a GitHub Actions workflow at `.github/workflows/android-apk.yml`.
+
+- Every push to `main` or a `setup/**` branch builds a debug APK.
+- Pull requests targeting `main` are also build-checked.
+- The workflow builds the Vite app with `VITE_BASE_PATH=/`, generates the Android project, syncs the web bundle, and runs Gradle `assembleDebug`.
+- Download the APK from the successful run: **Actions → Android APK → build-apk → Artifacts → wealth-ledger-android-debug**.
+- The debug APK is signed with the standard debug certificate and is intended for phone testing. It is not a Play Store release build.
+
+### Build an APK locally
+
+Requires Node.js 22+, JDK 21 and Android SDK API 36.
+
+```bash
+npm install
+npm run build
+npx cap add android
+npx cap sync android
+cd android
+./gradlew assembleDebug
+```
+
+The generated APK is at `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+Capacitor documentation: [Android](https://capacitorjs.com/docs/v8/android) · [Environment setup](https://capacitorjs.com/docs/v8/getting-started/environment-setup).
+
